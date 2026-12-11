@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-testmap"
+version = "0.1.0"
+description = "Turn a pytest collection into one clickable HTML flowchart of every suite, file and test."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "A M Monjur Hassan" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["pytest_testmap"]
+
+[tool.setuptools.package-data]
+pytest_testmap = ["template.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

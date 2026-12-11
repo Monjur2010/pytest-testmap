@@ -1,0 +1,731 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 A M Monjur Hassan -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+:root {
+  color-scheme: light;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-cond: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", system-ui, sans-serif;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #e9edf4;
+  --text: #1a2130;
+  --muted: #566176;
+  --line: #cbd3df;
+  --edge: #7f8ba0;
+  --edge-soft: #aab4c4;
+  --btn-bg: #ffffff;
+  --btn-hover: #e6ebf3;
+  --node-fill: #e4e9f2;
+  --node-stroke: #5d6b84;
+  --node-text: #1a2130;
+  --pur-fill: #ece6fa;
+  --pur-stroke: #7650c8;
+  --pur-text: #36206f;
+  --tea-fill: #daf1ee;
+  --tea-stroke: #1b968a;
+  --tea-text: #0a4a43;
+  --amb-fill: #fbeed3;
+  --amb-stroke: #b7791f;
+  --amb-text: #5c3a06;
+  --blu-fill: #e3edfb;
+  --blu-stroke: #3b74c9;
+  --blu-text: #173a6b;
+  --ros-fill: #fbe4ea;
+  --ros-stroke: #c4466b;
+  --ros-text: #6b1730;
+  --grn-fill: #e4f4e2;
+  --grn-stroke: #3f8f3a;
+  --grn-text: #1d4a1a;
+  --sla-fill: #e8ebf0;
+  --sla-stroke: #6b778a;
+  --sla-text: #2c3442;
+  --accent: #e07a00;
+  --accent-soft: #ffe3b8;
+  --focus: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11151c;
+    --surface: #181e27;
+    --surface-2: #232b37;
+    --text: #e5eaf2;
+    --muted: #9aa6ba;
+    --line: #2d3644;
+    --edge: #6a7790;
+    --edge-soft: #465267;
+    --btn-bg: #202733;
+    --btn-hover: #2b3443;
+    --node-fill: #263040;
+    --node-stroke: #8d9bb5;
+    --node-text: #e5eaf2;
+    --pur-fill: #2b2352;
+    --pur-stroke: #a58cec;
+    --pur-text: #ded4ff;
+    --tea-fill: #0f3b38;
+    --tea-stroke: #3fc4b4;
+    --tea-text: #c2f2ea;
+    --amb-fill: #3d2a08;
+    --amb-stroke: #e0a43a;
+    --amb-text: #f6dfb4;
+    --blu-fill: #16294a;
+    --blu-stroke: #6fa0ec;
+    --blu-text: #d3e3fb;
+    --ros-fill: #45182a;
+    --ros-stroke: #e8789a;
+    --ros-text: #fbd6e1;
+    --grn-fill: #173a16;
+    --grn-stroke: #6cc365;
+    --grn-text: #d2f0cf;
+    --sla-fill: #252c38;
+    --sla-stroke: #9aa6ba;
+    --sla-text: #e1e6ee;
+    --accent: #ffb938;
+    --accent-soft: #5a3d05;
+    --focus: #7db3ff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151c;
+  --surface: #181e27;
+  --surface-2: #232b37;
+  --text: #e5eaf2;
+  --muted: #9aa6ba;
+  --line: #2d3644;
+  --edge: #6a7790;
+  --edge-soft: #465267;
+  --btn-bg: #202733;
+  --btn-hover: #2b3443;
+  --node-fill: #263040;
+  --node-stroke: #8d9bb5;
+  --node-text: #e5eaf2;
+  --pur-fill: #2b2352;
+  --pur-stroke: #a58cec;
+  --pur-text: #ded4ff;
+  --tea-fill: #0f3b38;
+  --tea-stroke: #3fc4b4;
+  --tea-text: #c2f2ea;
+  --amb-fill: #3d2a08;
+  --amb-stroke: #e0a43a;
+  --amb-text: #f6dfb4;
+  --blu-fill: #16294a;
+  --blu-stroke: #6fa0ec;
+  --blu-text: #d3e3fb;
+  --ros-fill: #45182a;
+  --ros-stroke: #e8789a;
+  --ros-text: #fbd6e1;
+  --grn-fill: #173a16;
+  --grn-stroke: #6cc365;
+  --grn-text: #d2f0cf;
+  --sla-fill: #252c38;
+  --sla-stroke: #9aa6ba;
+  --sla-text: #e1e6ee;
+  --accent: #ffb938;
+  --accent-soft: #5a3d05;
+  --focus: #7db3ff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-x: hidden;
+}
+header.top { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; line-height: 1.2; }
+#facts { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; flex: none; }
+.sw-pur { background: var(--pur-fill); border-color: var(--pur-stroke); }
+.sw-tea { background: var(--tea-fill); border-color: var(--tea-stroke); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--btn-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 36px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--btn-hover); }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 280px; min-width: 0; }
+#q {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+#q::placeholder { color: var(--muted); }
+#count, #none { font-size: 13px; color: var(--muted); white-space: nowrap; }
+#none { color: var(--text); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color 0.12s; }
+}
+
+#stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 60vh;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage.dragging { cursor: grabbing; }
+#chart { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#chart text { pointer-events: none; }
+
+.edge { fill: none; stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spine { fill: none; stroke: var(--edge-soft); stroke-width: 2; }
+.chev { fill: none; stroke: var(--edge); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.box { stroke-width: 1.5; }
+.g-pur .box { fill: var(--pur-fill); stroke: var(--pur-stroke); }
+.g-tea .box { fill: var(--tea-fill); stroke: var(--tea-stroke); }
+.g-pur text { fill: var(--pur-text); }
+.g-tea text { fill: var(--tea-text); }
+.g-pur .caret { stroke: var(--pur-text); }
+.g-tea .caret { stroke: var(--tea-text); }
+.g-pur .badge { stroke: var(--pur-stroke); }
+.g-tea .badge { stroke: var(--tea-stroke); }
+.badge { fill: var(--surface); stroke-width: 1.2; }
+.caret { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.n-plain .box { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 2; }
+.n-plain text { fill: var(--node-text); }
+.fnode .box, .gnode .box { stroke-width: 2; }
+.fnode, .gnode { cursor: pointer; outline: none; }
+.fnode:focus-visible .box, .gnode:focus-visible .box {
+  stroke: var(--focus); stroke-width: 4px; vector-effect: non-scaling-stroke;
+}
+.step .box { stroke-width: 1.2; }
+.step.hit .box { stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.step.cur .box { stroke: var(--accent); stroke-width: 5px; fill: var(--accent-soft); vector-effect: non-scaling-stroke; }
+.step.cur text { fill: var(--text); }
+
+.t-start { font-family: var(--font-sans); font-weight: 600; font-size: 26px; }
+.t-sub { font-family: var(--font-cond); font-weight: 400; font-size: 14px; }
+.t-gname { font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
+.t-fname { font-family: var(--font-sans); font-weight: 600; font-size: 13px; }
+.t-badge { font-family: var(--font-cond); font-weight: 500; font-size: 11px; }
+.t-hid { font-family: var(--font-cond); font-weight: 400; font-size: 11px; }
+.num { font-family: var(--font-cond); font-weight: 500; font-size: 10px; opacity: 0.8; }
+.lab { font-family: var(--font-cond); font-weight: 400; font-size: 11px; }
+.par { font-family: var(--font-cond); font-weight: 400; font-size: 9.5px; opacity: 0.72; }
+.sw-amb { background: var(--amb-fill); border-color: var(--amb-stroke); }
+.g-amb .box { fill: var(--amb-fill); stroke: var(--amb-stroke); }
+.g-amb text { fill: var(--amb-text); }
+.g-amb .caret { stroke: var(--amb-text); }
+.g-amb .badge { stroke: var(--amb-stroke); }
+.sw-blu { background: var(--blu-fill); border-color: var(--blu-stroke); }
+.g-blu .box { fill: var(--blu-fill); stroke: var(--blu-stroke); }
+.g-blu text { fill: var(--blu-text); }
+.g-blu .caret { stroke: var(--blu-text); }
+.g-blu .badge { stroke: var(--blu-stroke); }
+.sw-ros { background: var(--ros-fill); border-color: var(--ros-stroke); }
+.g-ros .box { fill: var(--ros-fill); stroke: var(--ros-stroke); }
+.g-ros text { fill: var(--ros-text); }
+.g-ros .caret { stroke: var(--ros-text); }
+.g-ros .badge { stroke: var(--ros-stroke); }
+.sw-grn { background: var(--grn-fill); border-color: var(--grn-stroke); }
+.g-grn .box { fill: var(--grn-fill); stroke: var(--grn-stroke); }
+.g-grn text { fill: var(--grn-text); }
+.g-grn .caret { stroke: var(--grn-text); }
+.g-grn .badge { stroke: var(--grn-stroke); }
+.sw-sla { background: var(--sla-fill); border-color: var(--sla-stroke); }
+.g-sla .box { fill: var(--sla-fill); stroke: var(--sla-stroke); }
+.g-sla text { fill: var(--sla-text); }
+.g-sla .caret { stroke: var(--sla-text); }
+.g-sla .badge { stroke: var(--sla-stroke); }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>__TITLE__</h1>
+  <p id="facts"></p>
+  <ul class="legend" id="legend" aria-label="Legend"></ul>
+  <div class="toolbar" role="toolbar" aria-label="Chart controls">
+    <div class="grp">
+      <button type="button" id="b-collapse">Collapse all</button>
+      <button type="button" id="b-expand">Expand all</button>
+      <button type="button" id="b-out" aria-label="Zoom out">-</button>
+      <button type="button" id="b-in" aria-label="Zoom in">+</button>
+      <button type="button" id="b-fit">Fit</button>
+    </div>
+    <div class="search">
+      <label class="sr" for="q">Find a test</label>
+      <input id="q" type="search" placeholder="Find a test" autocomplete="off" spellcheck="false">
+      <span id="count" aria-live="polite" hidden></span>
+      <span id="none" aria-live="polite" hidden>No test matches</span>
+      <button type="button" id="b-prev" disabled>Prev</button>
+      <button type="button" id="b-next" disabled>Next</button>
+    </div>
+  </div>
+</header>
+<main id="stage" aria-label="Test flowchart. Drag to pan, scroll or pinch to zoom.">
+  <svg id="chart" role="group" aria-label="Flowchart of every test"><g id="world"></g></svg>
+</main>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+(function () {
+  'use strict';
+  const D = DATA;
+
+  const COL_W = 230, NODE_W = 210, GAP_G = 140;
+  const STEP_H = 40, STEP_HP = 52, STEP_GAP = 12;
+  const W_START = 250, H_START = 72, Y_START = 0;
+  const W_GROUP = 300, H_GROUP = 64, Y_GROUP = 150;
+  const H_FILE = 66, Y_FILE = 292, CHAIN_GAP = 30;
+  const W_END = 190, H_END = 60;
+  const PAD = 24;
+
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const trunc = (s, n) => (s.length > n ? s.slice(0, n - 1) + '\u2026' : s);
+  const plural = (n, w) => fmt(n) + ' ' + w + (n === 1 ? '' : 's');
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), chart = $('chart'), world = $('world');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---------- header ----------
+  const meta = D.meta || {};
+  $('facts').textContent = fmt(meta.total) + ' tests in ' + fmt(meta.files) + ' files and ' + plural(D.groups.length, 'suite') + ', collected by pytest';
+  const groupsSorted = D.groups.slice();
+  const colorOf = (g) => g.color || 'sla';
+  const clsOf = (g) => 'g-' + colorOf(g);
+  groupsSorted.forEach((g) => {
+    const li = document.createElement('li');
+    const sw = document.createElement('span');
+    sw.className = 'sw sw-' + colorOf(g);
+    li.appendChild(sw);
+    li.appendChild(document.createTextNode(g.name + ', ' + plural(g.count, 'test')));
+    $('legend').appendChild(li);
+  });
+
+  // ---------- model and cached geometry ----------
+  const cols = [];            // one per file
+  const gms = [];             // one per group
+  const fileById = new Map();
+  const testPos = new Map();  // test id -> {x,y,w,h,fm}
+  let cursor = 0;
+
+  groupsSorted.forEach((g) => {
+    if (!g.files || !g.files.length) return;
+    if (gms.length) cursor += GAP_G;
+    const start = cursor;
+    const cls = clsOf(g);
+    const gm = { g, cls, files: [], start: 0, end: 0, cx: 0, id: g.id };
+    g.files.forEach((f) => {
+      const colX = cursor;
+      const nodeX = colX + (COL_W - NODE_W) / 2;
+      const cx = colX + COL_W / 2;
+      const fm = { f, g, cls, nodeX, cx, lastBottom: Y_FILE + H_FILE, under: '', nodes: '' };
+      let y = Y_FILE + H_FILE + CHAIN_GAP;
+      const n = f.tests.length;
+      let chev = '';
+      const nodes = [];
+      for (let i = 0; i < n; i++) {
+        const t = f.tests[i];
+        const par = t.param ? trunc(String(t.param), 34) : '';
+        const h = par ? STEP_HP : STEP_H;
+        const lines = (t.lines && t.lines.length ? t.lines : [t.label]).slice(0, 2);
+        const tx = nodeX + 28;
+        let ys;
+        if (par) ys = lines.length === 1 ? [20] : [17, 29];
+        else ys = lines.length === 1 ? [24] : [17, 30];
+        let s = '<g class="step ' + cls + '" data-t="' + t.id + '" data-f="' + f.id + '"><title>' + esc(t.nodeid) + '</title>' +
+          '<rect class="box" x="' + nodeX + '" y="' + y + '" width="' + NODE_W + '" height="' + h + '" rx="7"/>' +
+          '<text class="num" x="' + (nodeX + 9) + '" y="' + (y + h / 2 + 3.5) + '">' + (i + 1) + '</text>' +
+          '<text class="lab">';
+        for (let k = 0; k < lines.length; k++) {
+          s += '<tspan x="' + tx + '" y="' + (y + ys[k]) + '">' + esc(lines[k]) + '</tspan>';
+        }
+        s += '</text>';
+        if (par) s += '<text class="par" x="' + tx + '" y="' + (y + (lines.length === 1 ? 39 : 44)) + '">' + esc(par) + '</text>';
+        s += '</g>';
+        nodes.push(s);
+        testPos.set(t.id, { x: nodeX, y, w: NODE_W, h, fm });
+        if (i < n - 1) {
+          const yb = y + h;
+          chev += 'M' + (cx - 4) + ' ' + (yb + 3) + 'L' + cx + ' ' + (yb + 8) + 'L' + (cx + 4) + ' ' + (yb + 3);
+        }
+        y += h + STEP_GAP;
+      }
+      if (n) fm.lastBottom = y - STEP_GAP;
+      fm.nodes = nodes.join('');
+      fm.under = n ? '<path class="spine" d="M' + cx + ' ' + (Y_FILE + H_FILE) + 'V' + fm.lastBottom + '"/><path class="chev" d="' + chev + '"/>' : '';
+      cols.push(fm);
+      gm.files.push(fm);
+      fileById.set(f.id, fm);
+      cursor += COL_W;
+    });
+    gm.start = start; gm.end = cursor; gm.cx = (start + cursor) / 2;
+    gms.push(gm);
+  });
+  const totalW = cursor;
+  const startCx = totalW / 2;
+
+  const collapsed = new Set();
+  let worldW = totalW, worldH = 0;
+  let nodeEls = new Map();
+
+  function fileSvg(fm) {
+    const f = fm.f, isC = collapsed.has(f.id);
+    const x = fm.nodeX, y = Y_FILE;
+    const name = trunc(f.name, 23);
+    const bt = plural(f.count, 'test');
+    const bw = Math.round(bt.length * 5.6 + 16);
+    const cxm = x + NODE_W - 18, cym = y + 22;
+    const caret = isC
+      ? 'M' + (cxm - 2) + ' ' + (cym - 5) + 'L' + (cxm + 3) + ' ' + cym + 'L' + (cxm - 2) + ' ' + (cym + 5)
+      : 'M' + (cxm - 5) + ' ' + (cym - 2) + 'L' + cxm + ' ' + (cym + 3) + 'L' + (cxm + 5) + ' ' + (cym - 2);
+    return '<g class="fnode ' + fm.cls + '" data-file="' + f.id + '" tabindex="0" role="button" aria-expanded="' + (!isC) + '" aria-label="' +
+      esc(f.name + ', ' + bt + ', ' + (isC ? 'collapsed' : 'expanded')) + '"><title>' + esc(f.path) + '</title>' +
+      '<rect class="box" x="' + x + '" y="' + y + '" width="' + NODE_W + '" height="' + H_FILE + '" rx="10"/>' +
+      '<text class="t-fname" x="' + (x + 12) + '" y="' + (y + 26) + '">' + esc(name) + '</text>' +
+      '<path class="caret" d="' + caret + '"/>' +
+      '<rect class="badge" x="' + (x + 12) + '" y="' + (y + 39) + '" width="' + bw + '" height="19" rx="9.5"/>' +
+      '<text class="t-badge" x="' + (x + 12 + bw / 2) + '" y="' + (y + 52.5) + '" text-anchor="middle">' + esc(bt) + '</text>' +
+      (isC ? '<text class="t-hid" x="' + (x + NODE_W - 12) + '" y="' + (y + 52.5) + '" text-anchor="end">+ ' + fmt(f.count) + ' hidden</text>' : '') +
+      '</g>';
+  }
+
+  function groupSvg(gm) {
+    const x = gm.cx - W_GROUP / 2, y = Y_GROUP;
+    const allC = gm.files.every((fm) => collapsed.has(fm.f.id));
+    const cxm = x + W_GROUP - 20, cym = y + 22;
+    const caret = allC
+      ? 'M' + (cxm - 2) + ' ' + (cym - 5) + 'L' + (cxm + 3) + ' ' + cym + 'L' + (cxm - 2) + ' ' + (cym + 5)
+      : 'M' + (cxm - 5) + ' ' + (cym - 2) + 'L' + cxm + ' ' + (cym + 3) + 'L' + (cxm + 5) + ' ' + (cym - 2);
+    const sub = plural(gm.g.count, 'test') + ', ' + plural(gm.files.length, 'file');
+    return '<g class="gnode ' + gm.cls + '" data-group="' + esc(gm.id) + '" tabindex="0" role="button" aria-expanded="' + (!allC) + '" aria-label="' +
+      esc(gm.g.name + ', ' + sub + (allC ? ', all collapsed' : '')) + '"><title>' + esc(gm.g.name) + '</title>' +
+      '<rect class="box" x="' + x + '" y="' + y + '" width="' + W_GROUP + '" height="' + H_GROUP + '" rx="14"/>' +
+      '<text class="t-gname" x="' + gm.cx + '" y="' + (y + 28) + '" text-anchor="middle">' + esc(trunc(gm.g.name, 36)) + '</text>' +
+      '<text class="t-sub" x="' + gm.cx + '" y="' + (y + 49) + '" text-anchor="middle">' + esc(sub) + '</text>' +
+      '<path class="caret" d="' + caret + '"/></g>';
+  }
+
+  function render() {
+    // edges: start to groups, groups to files
+    let ed = '';
+    const yA = Y_GROUP - 32, yB = Y_FILE - 26;
+    gms.forEach((gm) => {
+      ed += 'M' + startCx + ' ' + (Y_START + H_START) + 'V' + yA + 'H' + gm.cx + 'V' + Y_GROUP;
+      gm.files.forEach((fm) => {
+        ed += 'M' + gm.cx + ' ' + (Y_GROUP + H_GROUP) + 'V' + yB + 'H' + fm.cx + 'V' + Y_FILE;
+      });
+    });
+    let maxBottom = 0, minCx = Infinity, maxCx = -Infinity;
+    cols.forEach((fm) => {
+      const b = collapsed.has(fm.f.id) ? Y_FILE + H_FILE : fm.lastBottom;
+      fm._bottom = b;
+      if (b > maxBottom) maxBottom = b;
+      if (fm.cx < minCx) minCx = fm.cx;
+      if (fm.cx > maxCx) maxCx = fm.cx;
+    });
+    const busY = maxBottom + 48;
+    const endY = busY + 44;
+    let bus = '';
+    cols.forEach((fm) => { bus += 'M' + fm.cx + ' ' + fm._bottom + 'V' + busY; });
+    if (cols.length) bus += 'M' + minCx + ' ' + busY + 'H' + maxCx;
+    bus += 'M' + startCx + ' ' + busY + 'V' + endY;
+
+    let under = '', nodes = '';
+    cols.forEach((fm) => {
+      nodes += fileSvg(fm);
+      if (!collapsed.has(fm.f.id)) { under += fm.under; nodes += fm.nodes; }
+    });
+    let gn = '';
+    gms.forEach((gm) => { gn += groupSvg(gm); });
+
+    const startSvg = '<g class="n-plain"><rect class="box" x="' + (startCx - W_START / 2) + '" y="' + Y_START + '" width="' + W_START + '" height="' + H_START + '" rx="' + (H_START / 2) + '"/>' +
+      '<text class="t-start" x="' + startCx + '" y="' + (Y_START + 34) + '" text-anchor="middle">Start</text>' +
+      '<text class="t-sub" x="' + startCx + '" y="' + (Y_START + 56) + '" text-anchor="middle">' + esc(fmt(meta.total) + ' tests') + '</text></g>';
+    const endSvg = '<g class="n-plain"><rect class="box" x="' + (startCx - W_END / 2) + '" y="' + endY + '" width="' + W_END + '" height="' + H_END + '" rx="' + (H_END / 2) + '"/>' +
+      '<text class="t-start" x="' + startCx + '" y="' + (endY + 39) + '" text-anchor="middle">End</text></g>';
+
+    worldH = endY + H_END;
+    worldW = totalW;
+    world.innerHTML = '<path class="edge" d="' + ed + '"/><path class="edge" d="' + bus + '"/>' + under + startSvg + gn + nodes + endSvg;
+
+    nodeEls = new Map();
+    world.querySelectorAll('.step').forEach((el) => nodeEls.set(el.getAttribute('data-t'), el));
+    applyHighlights();
+  }
+
+  // ---------- view (pan and zoom) ----------
+  const view = { tx: 0, ty: 0, s: 1 };
+  let touched = false, raf = 0;
+  const stageSize = () => ({ w: stage.clientWidth, h: stage.clientHeight });
+  function fitTarget() {
+    const { w, h } = stageSize();
+    let s = Math.min((w - 2 * PAD) / worldW, (h - 2 * PAD) / worldH);
+    if (!isFinite(s) || s <= 0) s = 0.05;
+    s = Math.min(s, 3);
+    return { tx: (w - worldW * s) / 2, ty: (h - worldH * s) / 2, s };
+  }
+  const minScale = () => Math.min(0.02, fitTarget().s);
+  const clampS = (s) => Math.max(minScale(), Math.min(3, s));
+  function apply() { world.setAttribute('transform', 'translate(' + view.tx + ' ' + view.ty + ') scale(' + view.s + ')'); }
+  function cancelAnim() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function animateTo(t) {
+    cancelAnim();
+    if (reduceMotion.matches) { view.tx = t.tx; view.ty = t.ty; view.s = t.s; apply(); return; }
+    const from = { tx: view.tx, ty: view.ty, s: view.s };
+    const t0 = performance.now(), dur = 280;
+    const step = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      view.tx = from.tx + (t.tx - from.tx) * e;
+      view.ty = from.ty + (t.ty - from.ty) * e;
+      view.s = from.s + (t.s - from.s) * e;
+      apply();
+      raf = k < 1 ? requestAnimationFrame(step) : 0;
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function zoomAt(px, py, factor) {
+    const s2 = clampS(view.s * factor);
+    view.tx = px - (px - view.tx) * (s2 / view.s);
+    view.ty = py - (py - view.ty) * (s2 / view.s);
+    view.s = s2;
+    apply();
+  }
+  function fit(animated) {
+    const t = fitTarget();
+    if (animated) animateTo(t); else { cancelAnim(); view.tx = t.tx; view.ty = t.ty; view.s = t.s; apply(); }
+  }
+  function centerOn(x, y, s, animated) {
+    const { w, h } = stageSize();
+    const t = { tx: w / 2 - x * s, ty: h / 2 - y * s, s };
+    if (animated) animateTo(t); else { cancelAnim(); view.tx = t.tx; view.ty = t.ty; view.s = t.s; apply(); }
+  }
+
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    touched = true; cancelAnim();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= 400;
+    const r = stage.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)));
+  }, { passive: false });
+
+  const pts = new Map();
+  let down = null, pinch = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    touched = true; cancelAnim();
+    const r = stage.getBoundingClientRect();
+    pts.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (pts.size === 1) {
+      down = { x: e.clientX, y: e.clientY, target: e.target, moved: false, last: { x: e.clientX, y: e.clientY } };
+      stage.classList.add('dragging');
+    } else if (pts.size === 2) {
+      if (down) down.moved = true;
+      const [a, b] = Array.from(pts.values());
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, tx: view.tx, ty: view.ty, s: view.s };
+    }
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const r = stage.getBoundingClientRect();
+    const p = { x: e.clientX - r.left, y: e.clientY - r.top };
+    pts.set(e.pointerId, p);
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = Array.from(pts.values());
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const s2 = clampS(pinch.s * d / pinch.d);
+      const wx = (pinch.mx - pinch.tx) / pinch.s, wy = (pinch.my - pinch.ty) / pinch.s;
+      view.s = s2; view.tx = mx - wx * s2; view.ty = my - wy * s2;
+      apply();
+    } else if (pts.size === 1 && down) {
+      if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) down.moved = true;
+      if (down.moved) {
+        view.tx += e.clientX - down.last.x;
+        view.ty += e.clientY - down.last.y;
+        apply();
+      }
+      down.last = { x: e.clientX, y: e.clientY };
+    }
+  });
+  function endPointer(e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 1 && down) {
+      const [rest] = Array.from(pts.values());
+      const r = stage.getBoundingClientRect();
+      down.last = { x: rest.x + r.left, y: rest.y + r.top };
+      down.moved = true;
+    }
+    if (pts.size === 0) {
+      stage.classList.remove('dragging');
+      if (down && !down.moved && e.type === 'pointerup') {
+        const el = down.target && down.target.closest ? down.target.closest('[data-file],[data-group]') : null;
+        if (el) activate(el, false);
+      }
+      down = null;
+    }
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+
+  // ---------- collapse and expand ----------
+  function activate(el, refocus) {
+    const fid = el.getAttribute('data-file');
+    if (fid) {
+      if (collapsed.has(fid)) collapsed.delete(fid); else collapsed.add(fid);
+    } else {
+      const gid = el.getAttribute('data-group');
+      const gm = gms.find((x) => x.id === gid);
+      if (!gm) return;
+      const allC = gm.files.every((fm) => collapsed.has(fm.f.id));
+      gm.files.forEach((fm) => { if (allC) collapsed.delete(fm.f.id); else collapsed.add(fm.f.id); });
+    }
+    render();
+    if (refocus) {
+      const sel = fid ? '[data-file="' + fid + '"]' : '[data-group="' + el.getAttribute('data-group') + '"]';
+      const again = world.querySelector(sel);
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+  world.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest ? e.target.closest('[data-file],[data-group]') : null;
+    if (!el) return;
+    e.preventDefault();
+    activate(el, true);
+  });
+  world.addEventListener('focusin', (e) => {
+    const el = e.target.closest ? e.target.closest('[data-file],[data-group]') : null;
+    if (!el) return;
+    const fid = el.getAttribute('data-file');
+    let x, y;
+    if (fid) { const fm = fileById.get(fid); x = fm.cx; y = Y_FILE + H_FILE / 2; }
+    else { const gm = gms.find((g) => g.id === el.getAttribute('data-group')); if (!gm) return; x = gm.cx; y = Y_GROUP + H_GROUP / 2; }
+    const { w, h } = stageSize();
+    const sx = x * view.s + view.tx, sy = y * view.s + view.ty;
+    if (sx < 0 || sx > w || sy < 0 || sy > h) centerOn(x, y, view.s, true);
+  });
+  stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
+
+  $('b-collapse').addEventListener('click', () => { cols.forEach((fm) => collapsed.add(fm.f.id)); render(); fit(true); });
+  $('b-expand').addEventListener('click', () => { collapsed.clear(); render(); fit(true); });
+  $('b-fit').addEventListener('click', () => { touched = true; fit(true); });
+  $('b-in').addEventListener('click', () => { touched = true; cancelAnim(); const s = stageSize(); zoomAt(s.w / 2, s.h / 2, 1.25); });
+  $('b-out').addEventListener('click', () => { touched = true; cancelAnim(); const s = stageSize(); zoomAt(s.w / 2, s.h / 2, 0.8); });
+
+  // ---------- search ----------
+  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  const index = [];
+  groupsSorted.forEach((g) => g.files.forEach((f) => {
+    const base = String(f.path || '').split('/').pop().replace(/\.py$/, '');
+    const fh = norm(f.name) + '\u0001' + norm(base);
+    f.tests.forEach((t) => index.push({ t, f, hay: norm(t.label) + '\u0001' + norm(t.param) + '\u0001' + fh }));
+  }));
+  let matches = [], cur = -1, timer = 0;
+  const q = $('q'), countEl = $('count'), noneEl = $('none'), bPrev = $('b-prev'), bNext = $('b-next');
+
+  function applyHighlights() {
+    world.querySelectorAll('.hit, .cur').forEach((el) => el.classList.remove('hit', 'cur'));
+    for (let i = 0; i < matches.length; i++) {
+      const el = nodeEls.get(matches[i].t.id);
+      if (el) el.classList.add(i === cur ? 'cur' : 'hit');
+    }
+  }
+  function updateStatus() {
+    const has = norm(q.value) !== '';
+    if (!has) { countEl.hidden = true; noneEl.hidden = true; }
+    else if (!matches.length) { countEl.hidden = true; noneEl.hidden = false; }
+    else { noneEl.hidden = true; countEl.hidden = false; countEl.textContent = (cur + 1) + ' of ' + matches.length; }
+    bPrev.disabled = bNext.disabled = !matches.length;
+  }
+  function goTo(i) {
+    if (!matches.length) return;
+    cur = ((i % matches.length) + matches.length) % matches.length;
+    const m = matches[cur];
+    if (collapsed.has(m.f.id)) { collapsed.delete(m.f.id); render(); } else applyHighlights();
+    updateStatus();
+    const p = testPos.get(m.t.id);
+    touched = true;
+    if (p) centerOn(p.x + p.w / 2, p.y + p.h / 2, 1.2, true);
+  }
+  function runSearch() {
+    timer = 0;
+    const needle = norm(q.value);
+    matches = []; cur = -1;
+    if (needle) for (let i = 0; i < index.length; i++) if (index[i].hay.indexOf(needle) !== -1) matches.push(index[i]);
+    if (matches.length) goTo(0); else { applyHighlights(); updateStatus(); }
+  }
+  function step(dir) {
+    if (timer) { clearTimeout(timer); runSearch(); return; }
+    if (matches.length) goTo(cur + dir);
+  }
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runSearch, 150); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+  });
+  bNext.addEventListener('click', () => step(1));
+  bPrev.addEventListener('click', () => step(-1));
+
+  // ---------- start ----------
+  render();
+  const perFile = {};
+  const fpath = new Map();
+  cols.forEach((fm) => fpath.set(fm.f.id, fm.f.path));
+  world.querySelectorAll('.step').forEach((el) => {
+    const p = fpath.get(el.getAttribute('data-f'));
+    perFile[p] = (perFile[p] || 0) + 1;
+  });
+  window.__flowchartStats = { steps: world.querySelectorAll('.step').length, files: world.querySelectorAll('.fnode').length, perFile };
+
+  fit(false);
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => { if (!touched) fit(false); }).observe(stage);
+  } else {
+    window.addEventListener('resize', () => { if (!touched) fit(false); });
+  }
+})();
+</script>
+</body>
+</html>
